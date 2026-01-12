@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HiveMarkets Background</title>
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+/* FULL CANVAS */
+.scene {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 85%, rgba(0,0,0,.55)),
+    radial-gradient(circle at 70% 60%, rgba(255,170,60,.12), transparent 60%),
+    url("https://images.unsplash.com/photo-1640622308303-7a6db78b0caa?q=80&w=2400&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  animation: slowDrift 45s ease-in-out infinite;
+}
+
+/* HONEYCOMB OVERLAY */
+.honeycomb {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(30deg, rgba(255,170,60,.08) 12%, transparent 12.5%, transparent 87%, rgba(255,170,60,.08) 87.5%, rgba(255,170,60,.08)),
+    linear-gradient(150deg, rgba(255,170,60,.08) 12%, transparent 12.5%, transparent 87%, rgba(255,170,60,.08) 87.5%, rgba(255,170,60,.08)),
+    linear-gradient(90deg, rgba(255,170,60,.06) 2%, transparent 2.5%, transparent 97%, rgba(255,170,60,.06) 97.5%);
+  background-size: 160px 92px;
+  opacity: .45;
+}
+
+/* VERTICAL HONEY DRIPS */
+.drips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drip {
+  position: absolute;
+  top: -30%;
+  width: 2px;
+  height: 140%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255,180,70,.9),
+    rgba(255,180,70,.4),
+    transparent
+  );
+  animation: dripFall linear infinite;
+  opacity: .7;
+}
+
+@keyframes dripFall {
+  from { transform: translateY(-15%); }
+  to   { transform: translateY(15%); }
+}
+
+/* PARALLAX MOTION */
+@keyframes slowDrift {
+  0%   { transform: scale(1.03) translate(0,0); }
+  50%  { transform: scale(1.05) translate(-1%, -1%); }
+  100% { transform: scale(1.03) translate(0,0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene"></div>
+<div class="honeycomb"></div>
+
+<div class="drips">
+  <div class="drip" style="left:8%; animation-duration:14s;"></div>
+  <div class="drip" style="left:18%; animation-duration:17s;"></div>
+  <div class="drip" style="left:32%; animation-duration:13s;"></div>
+  <div class="drip" style="left:46%; animation-duration:19s;"></div>
+  <div class="drip" style="left:58%; animation-duration:15s;"></div>
+  <div class="drip" style="left:71%; animation-duration:18s;"></div>
+  <div class="drip" style="left:83%; animation-duration:16s;"></div>
+</div>
+
+</body>
+</html>
